@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.urls import reverse
 
 from core.models import TimeStampedModel
 
@@ -41,6 +42,9 @@ class Proyecto(TimeStampedModel):
 
     def __str__(self):
         return self.nombre
+
+    def get_absolute_url(self):
+        return reverse("gestion:proyecto_detail", args=[self.pk])
 
 
 class CasoDePrueba(TimeStampedModel):

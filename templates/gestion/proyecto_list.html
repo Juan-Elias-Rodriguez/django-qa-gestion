@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Proyectos{% endblock %}
+
+{% block content %}
+  <div class="encabezado">
+    <h1>Proyectos</h1>
+    {% if perms.gestion.add_proyecto %}
+      <a class="boton" href="{% url 'gestion:proyecto_create' %}">Nuevo proyecto</a>
+    {% endif %}
+  </div>
+
+  {% if proyectos %}
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Responsable</th>
+          <th>Casos</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for proyecto in proyectos %}
+          <tr>
+            <td><a href="{{ proyecto.get_absolute_url }}">{{ proyecto.nombre }}</a></td>
+            <td>{{ proyecto.responsable|default:"Sin asignar" }}</td>
+            <td>{{ proyecto.total_casos }}</td>
+            <td>{% if proyecto.activo %}Activo{% else %}Archivado{% endif %}</td>
+            <td>
+              {% if perms.gestion.change_proyecto %}
+                <a href="{% url 'gestion:proyecto_update' proyecto.pk %}">Editar</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if is_paginated %}
+      <p class="paginacion">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        {% endif %}
+      </p>
+    {% endif %}
+  {% else %}
+    <p class="vacio">Todavía no hay proyectos cargados.</p>
+  {% endif %}
+{% endblock %}

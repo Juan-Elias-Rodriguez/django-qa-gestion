@@ -1,0 +1,54 @@
+:root {
+  --color-primario: #1f4e79;
+  --color-fondo: #f4f6f8;
+  --color-texto: #1d2430;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar { background: var(--color-primario); color: #fff; }
+.navbar-contenido {
+  max-width: 960px; margin: 0 auto; padding: 0.8rem 1rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.navbar a { color: #fff; text-decoration: none; }
+.marca { font-weight: 700; font-size: 1.2rem; }
+.enlaces { display: flex; gap: 1rem; align-items: center; }
+.usuario { opacity: 0.85; }
+.form-salir { margin: 0; }
+.boton-enlace {
+  background: none; border: 0; color: #fff; cursor: pointer;
+  font: inherit; text-decoration: underline; padding: 0;
+}
+
+.contenedor { max-width: 960px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; flex: 1; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; }
+
+.tarjeta { background: #fff; border-radius: 8px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.tarjeta-angosta { max-width: 480px; margin: 0 auto; }
+
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.tabla th, .tabla td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid #e3e7ec; }
+.tabla th { background: #e8edf2; }
+
+.boton {
+  display: inline-block; background: var(--color-primario); color: #fff;
+  padding: 0.5rem 1rem; border-radius: 6px; border: 0; cursor: pointer;
+  text-decoration: none; font: inherit;
+}
+.vacio { color: #5b6573; }
+
+.mensajes { list-style: none; padding: 0; }
+.mensaje { background: #dff3e4; border: 1px solid #a9d8b5; padding: 0.6rem 1rem; border-radius: 6px; }
+
+.footer { text-align: center; padding: 1rem; color: #5b6573; font-size: 0.9rem; }

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ proyecto.nombre }}{% endblock %}
+
+{% block content %}
+  <div class="encabezado">
+    <h1>{{ proyecto.nombre }}</h1>
+    {% if perms.gestion.change_proyecto %}
+      <a class="boton" href="{% url 'gestion:proyecto_update' proyecto.pk %}">Editar</a>
+    {% endif %}
+  </div>
+
+  <section class="tarjeta">
+    <p>{{ proyecto.descripcion|default:"Sin descripción." }}</p>
+    <p><strong>Responsable:</strong> {{ proyecto.responsable|default:"Sin asignar" }}</p>
+    <p><strong>Estado:</strong> {% if proyecto.activo %}Activo{% else %}Archivado{% endif %}</p>
+  </section>
+
+  <h2>Casos de prueba</h2>
+  {% if casos %}
+    <table class="tabla">
+      <thead>
+        <tr><th>Código</th><th>Título</th><th>Prioridad</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        {% for caso in casos %}
+          <tr>
+            <td>{{ caso.codigo }}</td>
+            <td>{{ caso.titulo }}</td>
+            <td>{{ caso.get_prioridad_display }}</td>
+            <td>{{ caso.get_estado_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="vacio">Este proyecto todavía no tiene casos de prueba.</p>
+  {% endif %}
+
+  <p><a href="{% url 'gestion:proyecto_list' %}">&larr; Volver al listado</a></p>
+{% endblock %}

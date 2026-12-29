@@ -21,3 +21,9 @@ media/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Pruebas y Celery
+.pytest_cache/
+.coverage
+htmlcov/
+celerybeat-schedule*

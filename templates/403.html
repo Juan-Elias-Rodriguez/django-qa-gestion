@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso denegado{% endblock %}
+
+{% block content %}
+  <section class="tarjeta tarjeta-angosta">
+    <h1>403 - Acceso denegado</h1>
+    <p>No tenés permisos para ver esta página. Si creés que es un error,
+       pedile al administrador que te asigne el rol correspondiente.</p>
+    <a class="boton" href="{% url 'gestion:proyecto_list' %}">Volver al inicio</a>
+  </section>
+{% endblock %}

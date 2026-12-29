@@ -52,7 +52,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # Apps del proyecto
+    "rest_framework",
     "core",
+    "users",
     "gestion.apps.GestionConfig",
 ]
 
@@ -71,7 +73,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -121,7 +123,14 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+AUTH_USER_MODEL = "users.CustomUser"
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "gestion:proyecto_list"
+LOGOUT_REDIRECT_URL = "login"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -146,5 +155,58 @@ LOGGING = {
             "level": "INFO",
             "propagate": False,
         },
+    },
+}
+
+# --- API REST (Django REST Framework) ---
+REST_FRAMEWORK = {
+    # Session primero: un anónimo recibe 403 (no 401) y funciona la API navegable.
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+        "rest_framework.permissions.DjangoModelPermissions",
+    ],
+    "DEFAULT_FILTER_BACKENDS": [
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 20,
+}
+
+# --- Celery y Redis ---
+REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+CELERY_BROKER_URL = REDIS_URL
+CELERY_RESULT_BACKEND = REDIS_URL
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_TRACK_STARTED = True
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+
+# Segundos que "tarda" la tarea simulada (0 en las pruebas).
+TAREA_DEMORA_SEGUNDOS = float(os.environ.get("TAREA_DEMORA_SEGUNDOS", "5"))
+
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)
+DEFAULT_FROM_EMAIL = "qa-gestion@example.com"
+
+
+def _programacion_resumen_diario():
+    """Todos los días a las 8:00; configurable en segundos para demostrar beat."""
+    from celery.schedules import crontab
+
+    segundos = os.environ.get("RESUMEN_DIARIO_CADA_SEGUNDOS")
+    if segundos:
+        return float(segundos)
+    return crontab(hour=8, minute=0)
+
+
+CELERY_BEAT_SCHEDULE = {
+    "resumen-diario-de-defectos": {
+        "task": "gestion.tasks.resumen_diario_defectos",
+        "schedule": _programacion_resumen_diario(),
     },
 }

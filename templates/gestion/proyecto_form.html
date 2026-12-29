@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Editar proyecto{% else %}Nuevo proyecto{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="tarjeta tarjeta-angosta">
+    <h1>{% if object %}Editar {{ object.nombre }}{% else %}Nuevo proyecto{% endif %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="boton">Guardar</button>
+      <a href="{% url 'gestion:proyecto_list' %}">Cancelar</a>
+    </form>
+  </section>
+{% endblock %}

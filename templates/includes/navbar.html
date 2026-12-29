@@ -1,0 +1,23 @@
+<header class="navbar">
+  <div class="navbar-contenido">
+    <a class="marca" href="{% url 'gestion:proyecto_list' %}">QA Gestión</a>
+    <nav class="enlaces">
+      {% if user.is_authenticated %}
+        <a href="{% url 'gestion:proyecto_list' %}">Proyectos</a>
+        {% if perms.gestion.add_proyecto %}
+          <a href="{% url 'gestion:proyecto_create' %}">Nuevo proyecto</a>
+        {% endif %}
+        {% if user.is_staff %}
+          <a href="{% url 'admin:index' %}">Admin</a>
+        {% endif %}
+        <span class="usuario">Hola, {{ user }}</span>
+        <form method="post" action="{% url 'logout' %}" class="form-salir">
+          {% csrf_token %}
+          <button type="submit" class="boton-enlace">Salir</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Ingresar</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
