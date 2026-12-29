@@ -115,6 +115,45 @@ conserva el registro y deja el usuario vacío (`SET_NULL`).
 Con el servidor levantado, la API navegable está en http://127.0.0.1:8000/api/v1/
 (se inicia sesión en `/api-auth/login/`).
 
+## Despliegue con Docker (Entrega final)
+
+Todo el sistema corre en contenedores y se levanta con un solo comando.
+
+| Servicio | Imagen | Función |
+|---|---|---|
+| `db` | postgres:16-alpine | Base de datos con volumen persistente `pgdata` |
+| `redis` | redis:7-alpine | Broker de Celery |
+| `web` | build del Dockerfile (python:3.12-slim) | Django con **Gunicorn** (3 workers) |
+| `worker` | misma imagen | Worker de Celery |
+| `beat` | misma imagen | Tareas programadas de Celery |
+| `nginx` | nginx:1.27-alpine | Proxy inverso en el puerto 80; sirve `/static/` y `/media/` |
+
+Redes: `backend` (interna, sin salida a Internet: db, redis, web, worker, beat) y
+`frontend` (nginx y web). Solo Nginx publica un puerto al exterior.
+
+### Pasos
+
+```bash
+# 1. Generar el .env con secretos aleatorios (no se sube a Git)
+bash scripts/generar_env.sh
+
+# 2. Construir y levantar todo
+docker compose up --build
+
+# 3. Ejecutar la suite de pruebas dentro del contenedor
+docker compose exec web pytest
+```
+
+La app queda en http://localhost/ y el admin en http://localhost/admin/.
+El usuario inicial (`admin`) y su contraseña salen del `.env`.
+
+### Configuración de producción
+
+- `config/settings/production.py`: `DEBUG = False`, `ALLOWED_HOSTS` obligatorio por variable de entorno, cabeceras de seguridad.
+- Secretos solo en `.env` (ignorado por Git); `docker-compose.yml` no contiene contraseñas.
+- El `entrypoint` del servicio `web` aplica migraciones, crea los roles y ejecuta `collectstatic`.
+- Con HTTPS real se activa `DJANGO_SECURE_SSL=True` (redirección, cookies seguras y HSTS).
+
 ## Desarrollo
 
 ### Redis
