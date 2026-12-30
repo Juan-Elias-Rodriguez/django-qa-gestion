@@ -4,6 +4,8 @@ Proyecto Django de la **Pre-entrega 1 (Arquitectura y Modelos)** la **Pre-entreg
 sistema para que un equipo de QA organice sus proyectos, casos de prueba,
 ejecuciones y defectos desde un panel de administración profesional.
 
+Certificado del workshop y notas de cada entrega: [`NOTAS.md`](NOTAS.md) y [`certificado/`](certificado/Certificado_Desarrollo_web_con_Django_intermedio_2026.pdf).
+
 ## Dominio de datos
 
 Elegí el dominio de la gestión de pruebas porque es el trabajo que hago como QA.
